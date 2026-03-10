@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Details - Inquesta</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Star Animation Background -->
+    <div class="stars-container" id="starsContainer"></div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">Inquesta</div>
+        <ul class="nav-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/#days">Event Days</a></li>
+            <li><a href="/#about">About</a></li>
+            <li><a href="/#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Event Detail Content -->
+        <div class="event-detail">
+            <!-- Back Button -->
+            <a href="javascript:history.back()" class="back-btn">
+                ← Back to Events
+            </a>
+
+            <!-- Loading State -->
+            <div class="loading" id="loading">
+                <div class="spinner"></div>
+            </div>
+
+            <!-- Event Details -->
+            <div id="eventContent" style="display: none;">
+                <!-- Event Header -->
+                <div class="event-detail-header">
+                    <h1 class="event-detail-title" id="eventTitle">Event Name</h1>
+                    <div class="event-meta">
+                        <div class="event-meta-item">
+                            <span>📅</span>
+                            <span id="eventDate">Date</span>
+                        </div>
+                        <div class="event-meta-item">
+                            <span>🎯</span>
+                            <span id="eventCategory">Category</span>
+                        </div>
+                        <div class="event-meta-item">
+                            <span>👥</span>
+                            <span id="eventParticipants">Participants</span>
+                        </div>
+                    </div>
+                    <p class="event-description" id="eventDescription">
+                        Event description goes here...
+                    </p>
+                </div>
+
+                <!-- Rules Section -->
+                <div class="event-section">
+                    <h2>📝 Rules & Regulations</h2>
+                    <ul class="rules-list" id="rulesList">
+                        <!-- Rules will be loaded here -->
+                    </ul>
+                </div>
+
+                <!-- Rounds Section -->
+                <div class="event-section">
+                    <h2>🏆 Competition Rounds</h2>
+                    <ul class="rounds-list" id="roundsList">
+                        <!-- Rounds will be loaded here -->
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 Inquesta. All Rights Reserved.</p>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script>
+        // Load event data from URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const eventId = urlParams.get('id');
+
+        // Load event details from API
+        async function loadEventDetails() {
+            try {
+                const response = await fetch(`/api/events/${eventId}`);
+                const event = await response.json();
+
+                if (!event) {
+                    throw new Error('Event not found');
+                }
+
+                // Update page title
+                document.title = `${event.name} - Inquesta`;
+
+                // Update event header
+                document.getElementById('eventTitle').textContent = event.name;
+                document.getElementById('eventDate').textContent = event.date;
+                document.getElementById('eventCategory').textContent = event.category.charAt(0).toUpperCase() + event.category.slice(1) + ' Event';
+                document.getElementById('eventParticipants').textContent = event.participantCategory;
+                document.getElementById('eventDescription').textContent = event.description;
+
+                // Render rules
+                const rulesList = document.getElementById('rulesList');
+                event.rules.forEach((rule, index) => {
+                    rulesList.innerHTML += `
+                        <li>
+                            <span class="rule-number">${index + 1}</span>
+                            <span class="rule-text">${rule}</span>
+                        </li>
+                    `;
+                });
+
+                // Render rounds
+                const roundsList = document.getElementById('roundsList');
+                event.rounds.forEach((round) => {
+                    roundsList.innerHTML += `
+                        <li>
+                            <span class="round-number">${round.roundNumber}</span>
+                            <span class="round-text">${round.description}</span>
+                        </li>
+                    `;
+                });
+
+                // Show content
+                document.getElementById('loading').style.display = 'none';
+                document.getElementById('eventContent').style.display = 'block';
+
+            } catch (error) {
+                console.error('Error loading event:', error);
+                document.getElementById('loading').innerHTML = `
+                    <p style="color: red; text-align: center;">
+                        Error loading event details. Please go back and try again.
+                    </p>
+                    <a href="/" class="explore-btn" style="display: block; width: fit-content; margin: 1rem auto;">
+                        ← Back to Home
+                    </a>
+                `;
+            }
+        }
+
+        // Initialize page
+        loadEventDetails();
+    </script>
+</body>
+</html>

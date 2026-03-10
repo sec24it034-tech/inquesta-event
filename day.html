@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day Events - Inquesta</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Star Animation Background -->
+    <div class="stars-container" id="starsContainer"></div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">Inquesta</div>
+        <ul class="nav-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/#days">Event Days</a></li>
+            <li><a href="/#about">About</a></li>
+            <li><a href="/#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Page Header -->
+        <div class="page-header">
+            <h1 class="page-title" id="dayTitle">Day 1</h1>
+            <p class="page-subtitle" id="dayCategory">School Students</p>
+            <p class="event-date" id="dayDate">📅 23rd March 2026</p>
+        </div>
+
+        <!-- Loading State -->
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+        </div>
+
+        <!-- Events Content -->
+        <div class="events-section" id="eventsContent" style="display: none;">
+            <!-- Technical Events Section -->
+            <h2 class="section-title">
+                <span class="section-icon">💻</span>
+                Technical Events
+            </h2>
+            <div class="events-grid" id="technicalEvents">
+                <!-- Technical events will be loaded here -->
+            </div>
+
+            <!-- Non-Technical Events Section -->
+            <h2 class="section-title">
+                <span class="section-icon">🎨</span>
+                Non-Technical Events
+            </h2>
+            <div class="events-grid" id="nonTechnicalEvents">
+                <!-- Non-technical events will be loaded here -->
+            </div>
+        </div>
+
+        <!-- Back to Home -->
+        <div style="text-align: center; padding: 2rem;">
+            <a href="/" class="explore-btn">← Back to Home</a>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 Inquesta. All Rights Reserved.</p>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script>
+        // Load day data from URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const day = urlParams.get('day') || 1;
+
+        // Day information
+        const dayInfo = {
+            1: { title: 'Day 1', category: 'School Students', date: '23rd March 2026' },
+            2: { title: 'Day 2', category: 'Intra College Students', date: '24th March 2026' },
+            3: { title: 'Day 3', category: 'Inter College Students', date: '25th March 2026' },
+            4: { title: 'Day 4', category: 'Polytechnic College Students', date: '26th March 2026' }
+        };
+
+        // Update page header
+        document.getElementById('dayTitle').textContent = dayInfo[day].title;
+        document.getElementById('dayCategory').textContent = dayInfo[day].category;
+        document.getElementById('dayDate').textContent = '📅 ' + dayInfo[day].date;
+
+        // Load events from API
+        async function loadDayEvents() {
+            try {
+                const response = await fetch(`/api/events/day/${day}`);
+                const events = await response.json();
+
+                // Separate technical and non-technical events
+                const technicalEvents = events.filter(e => e.category === 'technical');
+                const nonTechnicalEvents = events.filter(e => e.category === 'non-technical');
+
+                // Render technical events
+                const technicalContainer = document.getElementById('technicalEvents');
+                technicalEvents.forEach(event => {
+                    technicalContainer.innerHTML += createEventCard(event);
+                });
+
+                // Render non-technical events
+                const nonTechnicalContainer = document.getElementById('nonTechnicalEvents');
+                nonTechnicalEvents.forEach(event => {
+                    nonTechnicalContainer.innerHTML += createEventCard(event);
+                });
+
+                // Show content
+                document.getElementById('loading').style.display = 'none';
+                document.getElementById('eventsContent').style.display = 'block';
+
+            } catch (error) {
+                console.error('Error loading events:', error);
+                document.getElementById('loading').innerHTML = '<p style="color: red;">Error loading events. Please try again.</p>';
+            }
+        }
+
+        // Create event card HTML
+        function createEventCard(event) {
+            return `
+                <div class="event-card" onclick="navigateToEvent('${event._id}')">
+                    <span class="event-category-badge ${event.category}">${event.category}</span>
+                    <h3>${event.name}</h3>
+                    <p>${event.description}</p>
+                </div>
+            `;
+        }
+
+        // Initialize page
+        loadDayEvents();
+    </script>
+</body>
+</html>

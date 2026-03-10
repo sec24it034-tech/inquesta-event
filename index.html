@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inquesta - Event Management</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Star Animation Background -->
+    <div class="stars-container" id="starsContainer"></div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">Inquesta</div>
+        <ul class="nav-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="#days">Event Days</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <h1 class="event-title">Inquesta</h1>
+            <p class="event-tagline">Where Innovation Meets Excellence</p>
+            <div class="event-date">
+                📅 23rd March 2026 - 26th March 2026
+            </div>
+
+            <!-- Days Container -->
+            <div class="days-container" id="days">
+                <!-- Day 1 -->
+                <div class="day-card" onclick="navigateToDay(1)">
+                    <span class="day-number">01</span>
+                    <h3 class="day-title">Day 1</h3>
+                    <p class="day-category">🎓 School Students</p>
+                    <p class="day-date">📆 23rd March 2026</p>
+                    <span class="explore-btn">Explore Events →</span>
+                </div>
+
+                <!-- Day 2 -->
+                <div class="day-card" onclick="navigateToDay(2)">
+                    <span class="day-number">02</span>
+                    <h3 class="day-title">Day 2</h3>
+                    <p class="day-category">🏛️ Intra College Students</p>
+                    <p class="day-date">📆 24th March 2026</p>
+                    <span class="explore-btn">Explore Events →</span>
+                </div>
+
+                <!-- Day 3 -->
+                <div class="day-card" onclick="navigateToDay(3)">
+                    <span class="day-number">03</span>
+                    <h3 class="day-title">Day 3</h3>
+                    <p class="day-category">🎓 Inter College Students</p>
+                    <p class="day-date">📆 25th March 2026</p>
+                    <span class="explore-btn">Explore Events →</span>
+                </div>
+
+                <!-- Day 4 -->
+                <div class="day-card" onclick="navigateToDay(4)">
+                    <span class="day-number">04</span>
+                    <h3 class="day-title">Day 4</h3>
+                    <p class="day-category">⚙️ Polytechnic College Students</p>
+                    <p class="day-date">📆 26th March 2026</p>
+                    <span class="explore-btn">Explore Events →</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="events-section" style="margin-top: 4rem;">
+            <h2 class="section-title">
+                <span class="section-icon">📋</span>
+                About Inquesta
+            </h2>
+            <div class="event-card" style="cursor: default;">
+                <p>Inquesta is a four-day grand event designed to bring together students from various educational backgrounds to showcase their talents, compete, and learn. The event features a perfect blend of technical and non-technical activities that test creativity, problem-solving skills, and teamwork.</p>
+                <br>
+                <p>Each day is dedicated to a specific category of participants, ensuring fair competition and maximum participation. From school students to polytechnic college students, Inquesta provides a platform for everyone to shine.</p>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="events-section">
+            <h2 class="section-title">
+                <span class="section-icon">📞</span>
+                Contact Us
+            </h2>
+            <div class="event-card" style="cursor: default;">
+                <p>📧 Email: inquesta@event.com</p>
+                <p>📞 Phone: +91 98765 43210</p>
+                <p>📍 Location: Event Venue, College Campus</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 Inquesta. All Rights Reserved.</p>
+        <div class="social-links">
+            <a href="#">📘</a>
+            <a href="#">📸</a>
+            <a href="#">🐦</a>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
